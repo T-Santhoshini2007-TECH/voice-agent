@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Voice Agent</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <main class="stage">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200">
+        <circle class="ring-track" cx="100" cy="100" r="92"/>
+        <circle class="ring-progress" cx="100" cy="100" r="92"/>
+      </svg>
+      <button id="talkBtn" class="talk-btn" aria-label="Hold to talk">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/>
+          <path d="M19 11a7 7 0 0 1-14 0"/>
+          <path d="M12 18v3"/>
+        </svg>
+      </button>
+    </div>
+
+    <p id="statusLine" class="status">Hold the button and speak</p>
+
+    <section class="transcript-area" id="transcriptArea" hidden>
+      <p class="label">You said</p>
+      <p id="userText" class="user-text"></p>
+      <p class="label">Reply</p>
+      <p id="replyText" class="reply-text"></p>
+    </section>
+  </main>
+
+  <audio id="replyAudio" hidden></audio>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
